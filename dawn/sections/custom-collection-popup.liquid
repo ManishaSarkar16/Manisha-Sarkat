@@ -1,0 +1,213 @@
+{%- style -%}
+  /* --- Your Provided UI Styles --- */
+  .page-width {
+    padding-top: 50px;
+    padding-bottom: 50px;
+  }
+  .coll-flex-grid { display: flex; flex-wrap: wrap; gap: 20px; justify-content: center; padding: 20px 0; }
+  .coll-item { flex: 1 1 calc(33.333% - 20px); min-width: 250px; box-sizing: border-box; position: relative; }
+  .coll-item img { max-width: 100%; height: 444px; width: auto; display: block; }
+
+  .coll-grid-heading { font-family: 'Lustria', serif; font-weight: 400; font-size: 36px; line-height: 120%; margin-bottom: 10px; }
+
+  .quick-view-icon { position: absolute; left: auto; top: 18px; right: 52px; bottom: auto; cursor: pointer; z-index: 10; }
+
+  @keyframes pulse { 0% { transform: scale(1); } 50% { transform: scale(1.2); } 100% { transform: scale(1); } }
+  .coll-item:hover .quick-view-icon { animation: pulse 0.6s ease-in-out infinite; }
+
+  /* Unique Desktop Positioning */
+  @media screen and (min-width: 1024px) {
+    .coll-item:nth-child(1) .quick-view-icon { top: 238px; right: 154px; }
+    .coll-item:nth-child(2) .quick-view-icon { top: 222px; right: 60px; }
+    .coll-item:nth-child(3) .quick-view-icon { top: 82px; right: 150px; }
+    .coll-item:nth-child(4) .quick-view-icon { top: 70px; right: 109px; }
+    .coll-item:nth-child(5) .quick-view-icon { top: 124px; right: 198px;}
+    .coll-item:nth-child(6) .quick-view-icon { top: 164px; right: 91px;}
+  }
+  
+  @media (max-width: 767px) {
+    .coll-item { flex: 0 0 calc(50% - 20px); min-width: 130px; }
+    .coll-item img { height: 186px; }
+    .coll-grid-heading { font-size: 24px; text-align: center; }
+    .page-width {
+    padding-top: 30px;
+    padding-bottom: 30px;
+  }
+  }
+
+  /* Modal & Form Styles */
+  .product-popup-modal { 
+    display: none; position: fixed; z-index: 1000; left: 0; top: 0; width: 100%; height: 100%; 
+    background-color: rgba(0,0,0,0.4); align-items: center; justify-content: center; 
+  }
+  .product-modal-content { background-color: #fff; width: 90%; max-width: 311px; position: relative; box-shadow: 0px 2px 4px 0px #00000033; }
+  .product-modal-image img { height: 140px; min-width: 120px; width: 100%;}
+  .product-modal-grid {
+      display: flex;
+      align-items: flex-end;
+      justify-items: end;
+      gap: 8px;
+  }
+  .product-modal-info { padding: 30px 16px; text-align: left; }
+  .product-title { font-size: 16px;
+    font-weight: 300;
+    font-family: 'Lustria', serif;
+    margin: 20px 0 16px;
+    overflow: hidden;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+    max-width: 150px;}
+  .product-price { font-size: 16px; font-weight: 400; margin-bottom: 15px; }
+  .product-description { font-size: 16px;
+    font-weight: 300;
+    line-height: 110.00000000000001%;
+    display: -webkit-box;
+    -webkit-line-clamp: 3;
+    -webkit-box-orient: vertical;
+    overflow: hidden; }
+
+  .custom-add-form {margin-top: 10px;}
+  .color-swatch-container { display: grid; grid-template-columns: 1fr 1fr; border: 1px solid #e0e0e0; margin-bottom: 50px; }
+  .swatch-item { position: relative; border-right: 1px solid #e0e0e0; }
+  .swatch-item input { position: absolute; opacity: 0; }
+  .swatch-label { display: block; padding: 12px; cursor: pointer; font-size: 14px; font-weight: 300;}
+  .swatch-item input:checked + .swatch-label { border-left: 4px solid #1a3c8a; padding-left: 8px; font-weight: bold; }
+
+  .product-select { width: 100%; padding: 12px; border: 1px solid #e0e0e0; appearance: none; margin-bottom: 10px; 
+    background: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 24 24"><path d="M7 10l5 5 5-5z"/></svg>') no-repeat right 15px center; }
+
+  .add-to-cart-btn {  width: 100%; padding: 15px;}
+  .close-modal { position: absolute; top: 12px; right: 15px; font-size: 24px; cursor: pointer; }
+{%- endstyle -%}
+
+<div class="page-width custom-section-container">
+  <h2 class="coll-grid-heading">{{ section.settings.title }}</h2>
+  <div class="coll-flex-grid">
+    {%- assign collection = collections[section.settings.collection] -%}
+    {%- for product in collection.products limit: 6 -%}
+      <div class="coll-item">
+        <img src="{{ product.featured_image | img_url: '600x' }}" alt="{{ product.title }}">
+        
+        <span class="quick-view-icon" onclick="openModal('modal-{{ product.id }}')">
+          <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 22 22" fill="none">
+            <circle cx="11" cy="11" r="11" fill="#F8F8F8" fill-opacity="0.9"/>
+            <path d="M11.3457 7.04175V15.5033" stroke="black" stroke-width="1.5" stroke-linecap="square"/>
+            <path d="M7.11523 11.2725H15.5768" stroke="black" stroke-width="1.5" stroke-linecap="square"/>
+          </svg>
+        </span>
+
+        <div id="modal-{{ product.id }}" class="product-popup-modal" onclick="closeModal('modal-{{ product.id }}')">
+          <div class="product-modal-content" onclick="event.stopPropagation()">
+            <span class="close-modal" onclick="closeModal('modal-{{ product.id }}')">&times;</span>
+            {% comment %} <div class="product-modal-grid"> {% endcomment %}
+              
+              <div class="product-modal-info">
+                <div class="product-modal-grid">
+                  <div class="product-modal-image">
+                    <img src="{{ product.featured_image | img_url: '600x' }}">
+                  </div>
+                  <div>
+                   <a href="{{ product.url }}" style="text-decoration: none; color: #000000;"> <h3 class="product-title" title="{{ product.title }}">{{ product.title }}</h3> </a>
+                    <p class="product-price">{{ product.price | money }}</p>
+                    {% comment %} <p class="product-description">{{ product.description }}</p> {% endcomment %}
+                    <div class="product-description">
+                      {{ product.description | strip_html | truncatewords: 30 }}
+                    </div>
+                  </div>
+                </div>  
+                
+                <form action="/cart/add" method="post" class="custom-add-form">
+                  <input type="hidden" name="id" value="{{ product.selected_or_first_available_variant.id }}">
+
+                  {%- for option in product.options_with_values -%}
+                    <label class="swatch-label" style="padding:0; margin-bottom:5px; font-weight:bold;">{{ option.name }}</label>
+                    {%- if option.name == 'Color' or option.name == 'Colour' -%}
+                      <div class="color-swatch-container">
+                        {%- for value in option.values -%}
+                          <div class="swatch-item">
+                            <input type="radio" id="{{ product.id }}-{{ value }}" name="option-{{ forloop.parentloop.index0 }}" value="{{ value | escape }}" {% if option.selected_value == value %}checked{% endif %} onchange="updateVariant(this)">
+                            <label for="{{ product.id }}-{{ value }}" class="swatch-label">{{ value }}</label>
+                          </div>
+                        {%- endfor -%}
+                      </div>
+                    {%- else -%}
+                      <select name="option-{{ forloop.index0 }}" class="product-select" onchange="updateVariant(this)">
+                        {%- for value in option.values -%}
+                          <option value="{{ value | escape }}" {% if option.selected_value == value %}selected{% endif %}>{{ value }}</option>
+                        {%- endfor -%}
+                      </select>
+                    {%- endif -%}
+                  {%- endfor -%}
+
+                  <button type="submit"  class="add-to-cart-btn custom-button-style">
+                    ADD TO CART  <svg xmlns="http://www.w3.org/2000/svg" class="custom-btn-icon" width="27" height="12" viewBox="0 0 27 12" fill="none"><path d="M0.75 4.77295L7.83954e-08 4.77295L-7.83954e-08 6.27295L0.75 6.27295L0.75 4.77295ZM26.7876 6.05328C27.0805 5.76039 27.0805 5.28551 26.7876 4.99262L22.0146 0.21965C21.7217 -0.0732435 21.2468 -0.0732435 20.9539 0.21965C20.6611 0.512543 20.6611 0.987417 20.9539 1.28031L25.1966 5.52295L20.9539 9.76559C20.6611 10.0585 20.6611 10.5334 20.9539 10.8263C21.2468 11.1191 21.7217 11.1191 22.0146 10.8263L26.7876 6.05328ZM0.75 6.27295L26.2572 6.27295L26.2572 4.77295L0.75 4.77295L0.75 6.27295Z" fill="white"></path></svg>
+                  </button>
+                  <script type="application/json" class="variant-json">{{ product.variants | json }}</script>
+                </form>
+              </div>
+            {% comment %} </div> {% endcomment %}
+          </div>
+        </div>
+      </div>
+    {%- endfor -%}
+  </div>
+</div>
+
+<script>
+const BONUS_VARIANT_ID = 46737815306429; 
+
+function openModal(id) { document.getElementById(id).style.display = 'flex'; }
+function closeModal(id) { document.getElementById(id).style.display = 'none'; }
+
+function updateVariant(el) {
+  const form = el.closest('form');
+  const variants = JSON.parse(form.querySelector('.variant-json').innerHTML);
+  let selected = [];
+  form.querySelectorAll('select, input:checked').forEach(input => selected.push(input.value));
+  
+  const found = variants.find(v => JSON.stringify(v.options) === JSON.stringify(selected));
+  if (found) {
+    form.querySelector('input[name="id"]').value = found.id;
+    form.querySelector('.add-to-cart-btn').disabled = !found.available;
+  }
+}
+
+document.querySelectorAll('.custom-add-form').forEach(form => {
+  form.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    const selections = Array.from(form.querySelectorAll('select, input:checked')).map(i => i.value.toLowerCase());
+    
+    // Check if Black + Medium is selected
+    const isTrigger = selections.includes('black') && selections.includes('medium');
+
+    if (isTrigger) {
+      const cartReq = await fetch('/cart.js');
+      const cart = await cartReq.json();
+      {% comment %} const hasBonus = cart.items.some(item => item.variant_id === BONUS_VARIANT_ID); {% endcomment %}
+      {% comment %} now i'm adding this variant id manually we can change this as needed {% endcomment %}
+      {% comment %} if (!hasBonus) { {% endcomment %}
+        await fetch('/cart/add.js', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ items: [{ id: BONUS_VARIANT_ID, quantity: 1 }] })
+        });
+      {% comment %} } {% endcomment %}
+    }
+
+    // Add current item
+    await fetch('/cart/add.js', { method: 'POST', body: new FormData(form) });
+    window.location.reload();
+  });
+});
+</script>
+
+{% schema %}
+{
+  "name": "Collection Flex Popup",
+  "settings": [
+    { "type": "text", "id": "title", "label": "Heading", "default": "Our Collection" },
+    { "type": "collection", "id": "collection", "label": "Select Collection" }
+  ],
+  "presets": [{ "name": "Collection Flex Popup" }]
+}
+{% endschema %}

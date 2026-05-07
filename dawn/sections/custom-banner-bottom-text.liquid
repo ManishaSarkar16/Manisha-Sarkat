@@ -1,0 +1,90 @@
+{%- style -%}
+  .banner-bottom-text-bg {
+    background-color: {{ section.settings.bg_color }};
+    padding: 5px 0;
+  }
+
+  .banner-bottom-text-wrapper {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    width: 100%;
+    text-align: center;
+  }
+
+  .banner-bottom-text-content p {
+    margin: 0;
+    color: {{ section.settings.text_color }};
+    font-size: 20px;
+    text-transform: uppercase;
+    font-weight: 400;
+    letter-spacing: 0.05rem;
+  }
+
+  @media (max-width: 768px) {
+    .banner-bottom-text-content p {
+        font-size: 16px;
+    }
+  }
+
+{%- endstyle -%}
+
+<div class="banner-bottom-text-bg">
+    <div class="banner-bottom-text-wrapper custom-section-container">
+      {%- for block in section.blocks -%}
+        {%- case block.type -%}
+          {%- when 'text' -%}
+            <div class="banner-bottom-text-content" {{ block.shopify_attributes }}>
+              {{ block.settings.text }}
+            </div>
+        {%- endcase -%}
+      {%- endfor -%}
+    </div>
+</div>
+
+{% schema %}
+{
+  "name": "Banner Bottom Text",
+  "tag": "section",
+  "class": "section",
+  "settings": [
+    {
+      "type": "color",
+      "id": "bg_color",
+      "label": "Background Color",
+      "default": "#F4F4F4"
+    },
+    {
+      "type": "color",
+      "id": "text_color",
+      "label": "Text Color",
+      "default": "#000000"
+    },
+  ],
+  "blocks": [
+    {
+      "type": "text",
+      "name": "Text Block",
+      "limit": 1,
+      "settings": [
+        {
+          "type": "richtext",
+          "id": "text",
+          "label": "Content",
+          "default": "<p>SUSTAINABLE, ETHICALLY MADE CLOTHES IN SIZES XXS TO 6XL</p>"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Banner Bottom Text",
+      "blocks": [
+        {
+          "type": "text"
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}

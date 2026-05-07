@@ -1,0 +1,64 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "layout": "blank",
+  "sections": {
+    "custom_header": {
+      "type": "header-banner-section",
+      "settings": {
+        "logo_image": "shopify://shop_images/logo-img2.png",
+        "description": "Find the ideal gift for your loved ones.",
+        "button_label": "choose gift",
+        "button_link": "",
+        "btn_color": "#000000"
+      }
+    },
+    "hero_banner": {
+      "type": "custom-banner-image",
+      "settings": {
+        "bg_image": "shopify://shop_images/banner-bg.png",
+        "heading": "The Gift Guide",
+        "subtext": "<p>Discover Joy: Your Ultimate Holiday Gift Destination. Explore our curated selection and find the perfect gifts to delight your loved ones this holiday season.</p>",
+        "btn_label": "Shop Now",
+      }
+    },
+    "text_strip": {
+      "type": "custom-banner-bottom-text",
+      "blocks": {
+        "text": {
+          "type": "text",
+          "settings": {
+            "text": "<p>SUSTAINABLE, ETHICALLY MADE CLOTHES IN SIZES XXS TO 6XL</p>"
+          }
+        }
+      },
+      "block_order": [
+        "text"
+      ],
+      "settings": {
+        "bg_color": "#F5F5F5",
+        "text_color": "#000000"
+      }
+    },
+    "collection_grid": {
+      "type": "custom-collection-popup",
+      "settings": {
+        "title": "Tisso vison in the wild",
+        "collection": "all" 
+      }
+    }
+  },
+  "order": [
+    "custom_header",
+    "hero_banner",
+    "text_strip",
+    "collection_grid"
+  ]
+}
